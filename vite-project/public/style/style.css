@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  @keyframes colorWave {
+    0%, 100% { color: white; }
+    33% { color: #ffffff; } /* bleu */
+    66% { color: #7234ac; } /* orange */
+  }
+
+  .animate-color-wave-1 {
+    animation: colorWave 1s  infinite;
+    animation-delay: 2s;
+  }
+  .animate-color-wave-2 {
+    animation: colorWave 2s infinite;
+    animation-delay: 2.5s;
+  }
+  .animate-color-wave-3 {
+    animation: colorWave 3s infinite;
+    animation-delay: 3s;
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "gestionnaires": [
+    {
+      "id": "1",
+      "login": "admin",
+      "mdp": "admin123",
+      "nom": "Sow",
+      "prenom": "Milaya",
+      "telephone": 771234567,
+      "adresse": "Plateau, Dakar",
+      "email": "milaya@gpdumonde.com",
+      "typePersonne": "GESTIONNAIRE"
+    }
+  ],
+  "cargaisons": [
+    {
+      "id": "1",
+      "numero": "CAR170525001",
+      "typeCargaison": "MARITIME",
+      "typeAvancement": "ENCOURS",
+      "typeGlobale": "FERMER",
+      "distance": 8500,
+      "lieu_depart": "Dakar",
+      "lieu_arrive": "Paris",
+      "coordonnees_depart": {
+        "latitude": 14.6928,
+        "longitude": -17.4467
+      },
+      "coordonnees_arrivee": {
+        "latitude": 48.8566,
+        "longitude": 2.3522
+      },
+      "prix": 2560000,
+      "poids_max": 1000,
+      "dateCreation": "2025-08-08T10:30:00Z",
+      "dateDepart": "2025-08-10T08:00:00Z",
+      "dateArriveeEstimee": "2025-08-25T18:00:00Z",
+      "joursRestants": 12
+    },
+    {
+      "id": "2",
+      "numero": "CAR170525002",
+      "typeCargaison": "AERIENNE",
+      "typeAvancement": "ENATTENTE",
+      "typeGlobale": "OUVERT",
+      "distance": 7200,
+      "lieu_depart": "Dakar",
+      "lieu_arrive": "New York",
+      "coordonnees_depart": {
+        "latitude": 14.6928,
+        "longitude": -17.4467
+      },
+      "coordonnees_arrivee": {
+        "latitude": 40.7128,
+        "longitude": -74.006
+      },
+      "prix": 0,
+      "poids_max": 500,
+      "dateCreation": "2025-08-08T14:15:00Z"
+    },
+    {
+      "id": "10",
+      "numero": "CG-20250815-FW61G",
+      "typeCargaison": "ROUTIERE",
+      "lieu_depart": "Bamako",
+      "lieu_arrive": "Saint-Louis",
+      "dateDepart": "2025-08-15T00:04",
+      "typeAvancement": "ENCOURS",
+      "dateArrivee": "2025-08-17T00:04",
+      "typeGlobale": "OUVERT",
+      "poidsMax": 3,
+      "distance": 3
+    }
+  ],
+  "colis": [
+    {
+      "id": "1",
+      "code": "COL170525001234",
+      "libelle": "Produits alimentaires - Riz",
+      "nombre_colis": 5,
+      "dateExpedition": "2025-08-10T08:00:00Z",
+      "dateArrivee": "2025-08-25T18:00:00Z",
+      "degreToxicite": 0,
+      "poids": 25,
+      "typeColis": "ALIMENTAIRE",
+      "typeCargaison": "MARITIME",
+      "etatColis": "EN_COURS",
+      "cargaisonNumero": "CAR170525001",
+      "prix": 945000,
+      "expediteur": {
+        "nom": "Diop",
+        "prenom": "Mamadou",
+        "telephone": "+221771234567",
+        "adresse": "Plateau, Dakar",
+        "email": "mamadou.diop@email.com"
+      },
+      "destinataire": {
+        "nom": "Martin",
+        "prenom": "Jean",
+        "telephone": "+33123456789",
+        "adresse": "15 rue de la Paix, Paris",
+        "email": "jean.martin@email.fr"
+      }
+    },
+    {
+      "id": "2",
+      "code": "COL170525005678",
+      "libelle": "Matériel électronique fragile",
+      "nombre_colis": 2,
+      "dateExpedition": "2025-08-12T14:00:00Z",
+      "dateArrivee": "2025-08-13T20:00:00Z",
+      "degreToxicite": 0,
+      "poids": 10,
+      "typeColis": "MATERIEL FRAGILE",
+      "typeCargaison": "AERIENNE",
+      "etatColis": "ARRIVE",
+      "cargaisonNumero": "CAR170525002",
+      "prix": 20400000,
+      "expediteur": {
+        "nom": "Ba",
+        "prenom": "Fatou",
+        "telephone": "+221777654321",
+        "adresse": "Mermoz, Dakar",
+        "email": "fatou.ba@email.com"
+      },
+      "destinataire": {
+        "nom": "Smith",
+        "prenom": "John",
+        "telephone": "+1234567890",
+        "adresse": "123 Broadway, New York",
+        "email": "john.smith@email.com"
+      }
+    },
+    {
+      "id": "3",
+      "code": "COL20250817TAPEB",
+      "libelle": "Produits alimentaires traditionnels sénégalais - Céréales et épices",
+      "nombre_colis": 3,
+      "dateExpedition": "2025-08-17T08:00:00Z",
+      "dateArrivee": "2025-09-16T18:00:00Z",
+      "degreToxicite": 0,
+      "poids": 25.5,
+      "typeColis": "ALIMENTAIRE",
+      "typeCargaison": "MARITIME",
+      "etatColis": "EN_ATTENTE",
+      "cargaisonNumero": "CAR170525001",
+      "prix": 6890000,
+      "expediteur": {
+        "nom": "Diallo",
+        "prenom": "Amadou",
+        "telephone": "+221771234567",
+        "adresse": "Médina, Rue 15 x 16, Dakar, Sénégal",
+        "email": "amadou.diallo@email.com"
+      },
+      "destinataire": {
+        "nom": "Martin",
+        "prenom": "Pierre",
+        "telephone": "+33623456789",
+        "adresse": "12 Avenue des Champs Élysées, 75008 Paris, France",
+        "email": "pierre.martin@email.fr"
+      }
+    },
+    {
+      "id": 4,
+      "code": "COL20251008DWZCX",
+      "libelle": "Produits alimentaires traditionnels sénégalais - Céréales et épices",
+      "nombre_colis": 3,
+      "dateExpedition": "2025-10-08T08:00:00Z",
+      "dateArrivee": "2025-11-07T18:00:00Z",
+      "degreToxicite": 0,
+      "poids": 25.5,
+      "typeColis": "ALIMENTAIRE",
+      "typeCargaison": "MARITIME",
+      "etatColis": "EN_ATTENTE",
+      "cargaisonNumero": "",
+      "prix": 6890000,
+      "expediteur": {
+        "nom": "Diallo",
+        "prenom": "Amadou",
+        "telephone": "+221771234567",
+        "adresse": "Médina, Rue 15 x 16, Dakar, Sénégal",
+        "email": "amadou.diallo@email.com"
+      },
+      "destinataire": {
+        "nom": "Martin",
+        "prenom": "Pierre",
+        "telephone": "+33623456789",
+        "adresse": "12 Avenue des Champs Élysées, 75008 Paris, France",
+        "email": "pierre.martin@email.fr"
+      }
+    }
+  ],
+  "clients": [
+    {
+      "id": "1",
+      "nom": "Diop",
+      "prenom": "Mamadou",
+      "telephone": "+221771234567",
+      "adresse": "Plateau, Dakar",
+      "email": "mamadou.diop@email.com",
+      "typePersonne": "CLIENT"
+    },
+    {
+      "id": "2",
+      "nom": "Ba",
+      "prenom": "Fatou",
+      "telephone": "+221777654321",
+      "adresse": "Mermoz, Dakar",
+      "email": "fatou.ba@email.com",
+      "typePersonne": "CLIENT"
+    }
+  ],
+  "destinataires": [
+    {
+      "id": "1",
+      "nom": "Martin",
+      "prenom": "Jean",
+      "telephone": "+33123456789",
+      "adresse": "15 rue de la Paix, Paris",
+      "email": "jean.martin@email.fr",
+      "typePersonne": "DESTINATAIRE"
+    },
+    {
+      "id": "2",
+      "nom": "Smith",
+      "prenom": "John",
+      "telephone": "+1234567890",
+      "adresse": "123 Broadway, New York",
+      "email": "john.smith@email.com",
+      "typePersonne": "DESTINATAIRE"
+    }
+  ]
+}

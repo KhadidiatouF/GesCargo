@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "rootDir": "./vite-project/src",   // Là où sont tes fichiers .ts
+    "outDir": "./vite-project/public/dist",                // Là où ira le JS compilé
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "node",
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  "include": ["vite-project/src"],     // Inclut uniquement ce dossier
+  "exclude": ["dist", "node_modules"]
+}

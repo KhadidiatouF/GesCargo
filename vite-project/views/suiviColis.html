@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=2.0">
+    <title>GPduMonde - Suivi de Colis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="/js/main.js" defer></script>
+</head>
+<body class="h-full bg-gray-900">
+    <div class="min-h-full">
+        <!-- Header fixe -->
+        <header class="bg-gray-800 border-b border-gray-700 fixed top-0 left-0 w-full z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex items-center justify-between">
+                    <h1 class="text-3xl font-bold text-white">
+                        GP<span class="text-orange-500">du</span>Monde
+                    </h1>
+                    <p class="text-gray-300">Suivi de colis</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-32">
+            <!-- Search Section -->
+            <div class="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 mb-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-white mb-2">Suivez votre colis</h2>
+                    <p class="text-gray-300">Entrez le code de votre colis pour connaître son statut</p>
+                </div>
+                
+                <form class="max-w-md mx-auto" id="suiviForm">
+                    <div class="flex space-x-4">
+                        <input 
+                            type="text" 
+                            placeholder="Ex: COL-001"
+                            class="flex-1 bg-gray-800 text-gray-100 placeholder-gray-400 rounded-xl p-4 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                            id="idColis"
+                        >
+                        <button 
+                            type="submit" 
+                            class="bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-2xl px-8 py-4 shadow-md transition-colors duration-200"
+                        >
+                            Rechercher
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Section - Found -->
+            <div id="resultat" class="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 mb-8 hidden">
+                                      <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-white">Colis CL12345</h3>
+                <span class="bg-green-600 text-white rounded-full px-4 py-2 text-sm font-medium">
+                    En transit
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div>
+                    <h4 class="text-sm font-medium text-gray-400 mb-2">Expéditeur</h4>
+                    <p class="text-white font-medium">Moussa Ndiaye</p>
+                    <p class="text-gray-300 text-sm">Dakar, Sénégal</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-400 mb-2">Destinataire</h4>
+                    <p class="text-white font-medium">Awa Fall</p>
+                    <p class="text-gray-300 text-sm">Paris, France</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-400 mb-2">Poids (kg)</h4>
+                    <p class="text-white font-medium">12.5</p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-medium text-gray-400 mb-2">Type</h4>
+                    <span class="bg-blue-600/90 text-white rounded-full px-3 py-1 text-sm">Électronique</span>
+                </div>
+            </div>
+
+            <!-- ETA Information -->
+            <div class="mt-8 p-4 bg-orange-600/20 rounded-xl border border-orange-600/30">
+                <div class="flex items-center space-x-3">
+                    <svg class="h-6 w-6 text-orange-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                    </svg>
+                    <div>
+                        <p class="text-orange-300 font-medium">Arrivée prévue</p>
+                        <p class="text-white text-lg font-bold">25 Août 2025</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+  
+
+            <!-- Results Section - Not Found (Hidden by default) -->
+            <div class="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hidden" id="resultatNotFound">
+                <div class="text-center">
+                    <svg class="mx-auto h-16 w-16 text-red-500 mb-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    </svg>
+                    <h3 class="text-xl font-bold text-white mb-2">Colis non trouvé</h3>
+                    <p class="text-gray-300 mb-4">
+                        Aucun colis ne correspond au code saisi. Veuillez vérifier le code et réessayer.
+                    </p>
+                    <div class="bg-red-600/20 rounded-xl p-4 border border-red-600/30">
+                        <p class="text-red-300 text-sm">
+                            Si vous pensez qu'il s'agit d'une erreur, contactez notre service client.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="bg-gray-900/80 backdrop-blur-sm border-t border-gray-800 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-gray-400 text-sm">© 2024 GPduMonde. Tous droits réservés.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="/login" class="text-orange-400 hover:text-orange-300 text-sm">Espace gestionnaire</a>
+                    <span class="text-gray-600">•</span>
+                    <a href="#" class="text-gray-400 hover:text-gray-300 text-sm">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

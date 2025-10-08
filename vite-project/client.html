@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accueil - Gestion Cargaison</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+      }
+      @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+        50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.8); }
+      }
+      @keyframes gradient-shift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      .floating { animation: float 3s ease-in-out infinite; }
+      .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+      .gradient-animate { 
+        background-size: 200% 200%;
+        animation: gradient-shift 5s ease infinite;
+      }
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .hover-lift:hover {
+        transform: translateY(-8px);
+        transition: all 0.3s ease;
+      }
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: #3b82f6;
+        border-radius: 50%;
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 font-sans text-white min-h-screen">
+    <!-- Particles Background -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+      <div class="particle" style="left: 10%; top: 20%; animation: float 4s ease-in-out infinite;"></div>
+      <div class="particle" style="left: 80%; top: 30%; animation: float 3s ease-in-out infinite 1s;"></div>
+      <div class="particle" style="left: 60%; top: 70%; animation: float 5s ease-in-out infinite 2s;"></div>
+      <div class="particle" style="left: 20%; top: 80%; animation: float 3.5s ease-in-out infinite 0.5s;"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="relative z-10 glass-effect py-6 px-8 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl flex items-center justify-center floating">
+          <span class="text-2xl">📦</span>
+        </div>
+        <h1 class="text-3xl font-extrabold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+          CARGAISON
+        </h1>
+      </div>
+      <div class="flex space-x-4">
+        <a href="#suivi" class="glass-effect hover-lift px-6 py-3 rounded-xl text-blue-300 hover:text-white transition-all duration-300 flex items-center space-x-2">
+          <span class="text-lg">🔍</span>
+          <span>Suivre un colis</span>
+        </a>
+        <a href="#login" class="bg-gradient-to-r from-blue-600 to-purple-600 hover-lift px-6 py-3 rounded-xl text-white transition-all duration-300 flex items-center space-x-2 pulse-glow">
+          <span class="text-lg">🚀</span>
+          <span>Connexion</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative py-32 px-8 text-center overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 gradient-animate"></div>
+      <div class="relative z-10 max-w-6xl mx-auto">
+        <div class="floating mb-8">
+          <div class="w-24 h-24 mx-auto bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mb-8">
+            <span class="text-4xl">🚢</span>
+          </div>
+        </div>
+        
+        <h2 class="text-6xl font-extrabold mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-blue-400 bg-clip-text text-transparent leading-tight">
+          Expédiez vos colis<br>
+          <span class="text-5xl">en toute confiance</span>
+        </h2>
+        
+        <p class="text-xl text-blue-200 max-w-3xl mx-auto mb-12 leading-relaxed">
+          Plateforme de nouvelle génération pour la gestion de cargaison maritime, aérienne et routière. 
+          Une expérience utilisateur révolutionnaire pour clients et gestionnaires.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+          <a href="#suivi" class="group bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 px-8 py-4 rounded-2xl text-white text-lg font-semibold transition-all duration-300 hover-lift flex items-center space-x-3">
+            <span class="text-2xl group-hover:scale-110 transition-transform">🎯</span>
+            <span>Suivre mon colis</span>
+          </a>
+          
+          <a href="#login" class="glass-effect px-8 py-4 rounded-2xl text-blue-300 hover:text-white text-lg font-semibold transition-all duration-300 hover-lift flex items-center space-x-3">
+            <span class="text-2xl">⚡</span>
+            <span>Espace Gestionnaire</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUIVI SECTION -->
+    <section id="suivi" class="py-24 px-8 relative">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="floating mb-8">
+          <div class="w-16 h-16 mx-auto bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center">
+            <span class="text-2xl">🔍</span>
+          </div>
+        </div>
+        
+        <h3 class="text-4xl font-bold text-white mb-4">Suivi Intelligent</h3>
+        <p class="text-blue-200 text-lg mb-12">
+          Technologie de suivi en temps réel avec géolocalisation précise
+        </p>
+        
+        <div class="glass-effect p-8 rounded-3xl max-w-lg mx-auto hover-lift">
+          <form class="space-y-6">
+            <div class="relative">
+              <input 
+                type="text" 
+                placeholder="Code de suivi (ex: CRG2025001)"
+                class="w-full bg-white/10 border border-white/20 px-6 py-4 rounded-xl text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                required 
+              />
+            </div>
+            <button 
+              type="submit" 
+              class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-4 rounded-xl font-semibold hover:from-blue-500 hover:to-purple-500 transition-all duration-300 pulse-glow flex items-center justify-center space-x-3"
+            >
+              <span class="text-xl">🚀</span>
+              <span>Localiser maintenant</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN SECTION -->
+    <section id="login" class="py-24 px-8 relative">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="floating mb-8">
+          <div class="w-16 h-16 mx-auto bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+            <span class="text-2xl">👨‍💼</span>
+          </div>
+        </div>
+        
+        <h3 class="text-4xl font-bold text-white mb-4">Espace Gestionnaire</h3>
+        <p class="text-blue-200 text-lg mb-12">
+          Interface d'administration avancée avec analytics en temps réel
+        </p>
+        
+        <div class="glass-effect p-8 rounded-3xl max-w-lg mx-auto hover-lift">
+          <form class="space-y-6">
+            <div class="relative">
+              <input 
+                type="email" 
+                placeholder="Email professionnel"
+                class="w-full bg-white/10 border border-white/20 px-6 py-4 rounded-xl text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                required 
+              />
+            </div>
+            <div class="relative">
+              <input 
+                type="password" 
+                placeholder="Mot de passe sécurisé"
+                class="w-full bg-white/10 border border-white/20 px-6 py-4 rounded-xl text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                required 
+              />
+            </div>
+            <button 
+              type="submit" 
+              class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-4 rounded-xl font-semibold hover:from-purple-500 hover:to-pink-500 transition-all duration-300 flex items-center justify-center space-x-3"
+            >
+              <span class="text-xl">🔐</span>
+              <span>Accéder au dashboard</span>
+            </button>
+          </form>
+          
+          <div class="mt-6 text-center">
+            <a href="#" class="text-blue-300 hover:text-white transition-colors text-sm">
+              Mot de passe oublié ?
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="py-24 px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+          <h3 class="text-4xl font-bold text-white mb-4">Pourquoi nous choisir ?</h3>
+          <p class="text-blue-200 text-lg">Des fonctionnalités de pointe pour une expédition sans stress</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="glass-effect p-8 rounded-3xl text-center hover-lift">
+            <div class="w-16 h-16 mx-auto bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mb-6 floating">
+              <span class="text-2xl">⚡</span>
+            </div>
+            <h4 class="text-xl font-bold text-white mb-4">Ultra-rapide</h4>
+            <p class="text-blue-200">Suivi en temps réel avec mises à jour instantanées</p>
+          </div>
+          
+          <div class="glass-effect p-8 rounded-3xl text-center hover-lift">
+            <div class="w-16 h-16 mx-auto bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mb-6 floating">
+              <span class="text-2xl">🛡️</span>
+            </div>
+            <h4 class="text-xl font-bold text-white mb-4">Sécurisé</h4>
+            <p class="text-blue-200">Chiffrement de bout en bout et protection maximale</p>
+          </div>
+          
+          <div class="glass-effect p-8 rounded-3xl text-center hover-lift">
+            <div class="w-16 h-16 mx-auto bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mb-6 floating">
+              <span class="text-2xl">🌍</span>
+            </div>
+            <h4 class="text-xl font-bold text-white mb-4">Mondial</h4>
+            <p class="text-blue-200">Réseau international couvrant 200+ pays</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="glass-effect py-8 px-8 text-center border-t border-white/10">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex items-center justify-center space-x-3 mb-4">
+          <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+            <span class="text-sm">📦</span>
+          </div>
+          <span class="text-blue-200 font-semibold">CARGAISON</span>
+        </div>
+        <p class="text-blue-300 text-sm">
+          &copy; 2025 - Plateforme Cargaison. Innovation et excellence dans la logistique.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Animation d'apparition au scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      // Observer tous les éléments avec animation
+      document.querySelectorAll('section').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.8s ease-out';
+        observer.observe(el);
+      });
+
+      // Effet de particules animées
+      function createParticle() {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 3 + 's';
+        document.body.appendChild(particle);
+        
+        setTimeout(() => {
+          particle.remove();
+        }, 6000);
+      }
+
+      // Créer des particules régulièrement
+      setInterval(createParticle, 2000);
+    </script>
+  </body>
+</html>
